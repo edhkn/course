@@ -811,10 +811,10 @@ form.addEventListener('submit', async (e) => {
             resultData = null;
         }
 
-        if (resultData && resultData.status === 'not_found') {
-            showBannerError(`No. MyKad <strong>${nokp}</strong> tidak ditemui. Sila pastikan anda telah mendaftar terlebih dahulu. Rujuk urusetia untuk bantuan. Terima kasih`);
-            return;
-        }
+      if (resultData?.status === 'not_found') {
+    showBannerError(`No. MyKad <strong>${nokp}</strong> tidak ditemui. Sila daftar di <a href="https://edhkn.github.io/course/attendance.html" style="color:inherit;text-decoration:underline;font-weight:700;">E-Hadir</a>.`);
+    return;
+}
 
         if (resultData && resultData.status === 'error') {
             showBannerError(resultData.message || 'Ralat semasa memproses semakan MyKad.');
