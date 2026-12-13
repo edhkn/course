@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Self E-Certificate Portal | Hospital Kuala Nerang</title>
+  <!-- Google Fonts for Header & UI -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg-base: #050914;
+      --accent: #D4AF37;
+      --accent-glow: rgba(212, 175, 55, 0.5);
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg-base);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(212, 175, 55, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 80%, rgba(30, 78, 121, 0.18) 0%, transparent 50%);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Ruang selamat supaya kandungan utama tidak terlindung oleh header/footer terapung */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 120px 20px;
+    }
+
+    /* --- FLOATING HEADER --- */
+    nav {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 1050px;
+      background: rgba(10, 15, 30, 0.72);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      padding: 10px 20px 10px 24px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      animation: slideDown 0.8s ease-out forwards;
+    }
+
+    .logo-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .dept-logo {
+      height: 38px;
+      width: auto;
+      object-fit: contain;
+      border-radius: 50%;
+      background: var(--text-main);
+      padding: 2px;
+    }
+
+    .logo-text {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--text-main);
+      line-height: 1.15;
+    }
+
+    .logo-text span {
+      display: block;
+      font-size: 0.68rem;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      color: var(--accent);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+
+    .nav-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(212, 175, 55, 0.08);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      color: var(--accent);
+      padding: 8px 16px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      transition: var(--transition);
+      white-space: nowrap;
+    }
+
+    .nav-home-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .nav-home-btn:hover {
+      background: var(--accent);
+      color: var(--bg-base);
+      box-shadow: 0 0 16px var(--accent-glow);
+      transform: translateY(-1px);
+    }
+
+    /* --- MAIN E-CERTIFICATE CARD (DARK GLASSMORPHIC THEME) --- */
+    .card {
+      background: rgba(10, 15, 30, 0.78);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      width: 100%;
+      max-width: 470px;
+      padding: 40px 32px;
+      border-radius: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      text-align: center;
+    }
+
+    .icon-badge {
+      width: 64px;
+      height: 64px;
+      margin: 0 auto 16px;
+      border-radius: 50%;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid rgba(212, 175, 55, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 30px;
+      box-shadow: 0 0 24px rgba(212, 175, 55, 0.15);
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      color: var(--text-main);
+      font-size: 26px;
+      margin: 0 0 10px 0;
+      letter-spacing: 0.3px;
+    }
+
+    .card p {
+      color: var(--text-muted);
+      font-size: 14px;
+      margin-bottom: 26px;
+      line-height: 1.6;
+    }
+
+    .card p strong {
+      color: var(--text-main);
+    }
+
+    .input-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      padding: 14px 16px;
+      background: rgba(5, 9, 20, 0.75);
+      border: 1.5px solid rgba(255, 255, 255, 0.15);
+      border-radius: 12px;
+      color: var(--text-main);
+      font-size: 16px;
+      outline: none;
+      text-align: center;
+      letter-spacing: 1.5px;
+      transition: var(--transition);
+    }
+
+    input[type="text"]::placeholder {
+      color: rgba(148, 163, 184, 0.45);
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 16px rgba(212, 175, 55, 0.25);
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      background: linear-gradient(135deg, #D4AF37 0%, #B59024 100%);
+      color: var(--bg-base);
+      border: none;
+      border-radius: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.4px;
+      cursor: pointer;
+      transition: var(--transition);
+      box-shadow: 0 6px 20px rgba(212, 175, 55, 0.28);
+    }
+
+    button:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 25px var(--accent-glow);
+    }
+
+    button:disabled {
+      background: rgba(148, 163, 184, 0.25);
+      color: var(--text-muted);
+      box-shadow: none;
+      transform: none;
+      cursor: not-allowed;
+    }
+
+    .download-btn {
+      display: none;
+      margin-top: 14px;
+      padding: 13px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      color: #34D399;
+      text-decoration: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      transition: var(--transition);
+    }
+
+    .download-btn:hover {
+      background: #10B981;
+      color: var(--bg-base);
+    }
+
+    .note {
+      margin-top: 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      background: rgba(255, 255, 255, 0.03);
+      padding: 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      line-height: 1.5;
+    }
+
+    .note strong {
+      color: var(--accent);
+    }
+
+    #status {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 10px;
+      font-size: 13.5px;
+      display: none;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .success {
+      background-color: rgba(16, 185, 129, 0.12);
+      color: #6EE7B7;
+      border: 1px solid rgba(16, 185, 129, 0.4);
+    }
+
+    .error {
+      background-color: rgba(239, 68, 68, 0.12);
+      color: #FCA5A5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .loader {
+      display: none;
+      margin: 18px auto 0;
+      border: 3px solid rgba(255, 255, 255, 0.1);
+      border-top: 3px solid var(--accent);
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    /* --- FLOATING FOOTER --- */
+    footer {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 92%;
+      max-width: 1050px;
+      background: rgba(10, 15, 30, 0.72);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 50px;
+      padding: 10px 24px;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      z-index: 100;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+      animation: slideUpFooter 0.8s ease-out forwards;
+    }
+
+    .footer-container {
+      display: flex;
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 15px;
+      width: 100%;
+    }
+
+    .footer-logos {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .footer-logos img {
+      height: 30px;
+      width: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.5));
+      transition: transform 0.3s;
+    }
+
+    .footer-logos img:hover {
+      transform: scale(1.05);
+    }
+
+    .logo-divider {
+      width: 1px;
+      height: 20px;
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .footer-status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--accent);
+      letter-spacing: 1px;
+      font-weight: 500;
+      font-size: 0.78rem;
+      background: rgba(212, 175, 55, 0.06);
+      padding: 5px 14px;
+      border-radius: 50px;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      background-color: #10B981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 rgba(16, 185, 129, 0.4);
+      animation: pulse 2s infinite;
+    }
+
+    .footer-copyright {
+      margin: 0;
+      letter-spacing: 0.4px;
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .footer-copyright span {
+      color: var(--text-main);
+      font-weight: 500;
+    }
+
+    /* --- ANIMASI & RESPONSIF --- */
+    @keyframes slideDown {
+      from { top: -100px; opacity: 0; }
+      to { top: 18px; opacity: 1; }
+    }
+
+    @keyframes slideUpFooter {
+      from { bottom: -100px; opacity: 0; }
+      to { bottom: 18px; opacity: 1; }
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    @media (max-width: 768px) {
+      nav { width: 94%; padding: 9px 14px 9px 16px; border-radius: 40px; top: 12px; }
+      .logo-text { font-size: 0.92rem; }
+      .logo-text span { font-size: 0.62rem; }
+      .dept-logo { height: 32px; }
+      .nav-home-btn { padding: 7px 12px; }
+      .nav-home-btn span { display: none; }
+
+      main { padding: 105px 16px; }
+      .card { padding: 32px 22px; }
+
+      footer { width: 94%; bottom: 12px; padding: 8px 16px; border-radius: 40px; }
+      .footer-logos img { height: 24px; }
+      .footer-status { display: none; }
+      .footer-copyright { font-size: 0.74rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- FLOATING HEADER -->
+  <nav>
+    <a href="index.html" class="logo-group">
+      <img src="https://lh3.googleusercontent.com/d/1O2Nj1Dr4U6wo7ISjdkDRukPYwZUkOOuJ" alt="Logo Jabatan" class="dept-logo">
+      <div class="logo-text">
+        Hospital Kuala Nerang
+        <span>Jabatan Kecemasan &amp; Trauma</span>
+      </div>
+    </a>
+
+    <a href="index.html" class="nav-home-btn" title="Kembali ke Laman Utama">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+        <polyline points="9 22 9 12 15 12 15 22"></polyline>
+      </svg>
+      <span>Laman Utama</span>
+    </a>
+  </nav>
+
+  <!-- KANDUNGAN UTAMA -->
+  <main>
+    <div class="card">
+      <div class="icon-badge">🎓</div>
+      <h1>Self E-Certificate Portal</h1>
+      <p>Enter your registered <strong>MyKad Number</strong> below. Your official certificate will be generated and emailed directly to you.</p>
+      
+      <form id="certForm">
+        <div class="input-group">
+          <label for="mykadInput">MyKad Number (12 Digits)</label>
+          <input type="text" id="mykadInput" placeholder="e.g. 950101-02-5432" required>
+        </div>
+        <button type="submit" id="submitBtn">Generate &amp; Email E-Certificate</button>
+      </form>
+
+      <a id="downloadLink" class="download-btn" href="#" download="E-Certificate.pdf">⬇️ Download Protected PDF Now</a>
+
+      <div class="note">
+        🔒 <strong>PDF Password Protection:</strong> Your generated PDF is locked using the <strong>last 6 digits</strong> of your MyKad number.
+      </div>
+
+      <div class="loader" id="loader"></div>
+      <div id="status"></div>
+    </div>
+  </main>
+
+  <!-- FLOATING FOOTER -->
+  <footer>
+    <div class="footer-container">
+      <div class="footer-logos">
+        <img src="https://lh3.googleusercontent.com/d/1O2Nj1Dr4U6wo7ISjdkDRukPYwZUkOOuJ" alt="HKN Logo">
+        <div class="logo-divider"></div>
+        <img src="https://lh3.googleusercontent.com/d/1LdMRx-PF49CWOcrjthClGLJg-yQoJ2mt" alt="MOH Logo">
+      </div>
+
+      <div class="footer-status">
+        <span class="pulse-dot"></span>
+        <span>EDHKN PORTAL Ver 2.0</span>
+      </div>
+
+      <p class="footer-copyright">© 2026 <span>EDHKN</span> | All Rights Reserved</p>
+    </div>
+  </footer>
+
+  <script>
+    const WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxEYxrKlKT_ylQPn5WBiFCbLUcZF_TMKgp5ql1LJeZxa2BD_QSqBN4_EIk0OLJqrZ9hLg/exec';
+
+    function showStatus(msg, isSuccess) {
+      const statusDiv = document.getElementById('status');
+      statusDiv.style.display = 'block';
+      statusDiv.className = isSuccess ? 'success' : 'error';
+      statusDiv.innerText = msg;
+    }
+
+    function resetUI() {
+      document.getElementById('loader').style.display = 'none';
+      const btn = document.getElementById('submitBtn');
+      btn.disabled = false;
+      btn.innerText = 'Generate & Email E-Certificate';
+    }
+
+    function base64ToUint8Array(base64) {
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      return bytes;
+    }
+
+    function uint8ArrayToBase64(bytes) {
+      let binary = '';
+      const chunk = 0x8000;
+      for (let i = 0; i < bytes.length; i += chunk) {
+        binary += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+      }
+      return btoa(binary);
+    }
+
+    // =========================================================================
+    // ZERO-DEPENDENCY PDF STANDARD ENCRYPTOR (RC4-128, PDF 1.4 Spec)
+    // =========================================================================
+    const PDFEncryptor = (() => {
+      const PADDING = new Uint8Array([
+        0x28,0xBF,0x4E,0x5E,0x4E,0x75,0x8A,0x41,0x64,0x00,0x4E,0x56,0xFF,0xFA,0x01,0x08,
+        0x2E,0x2E,0x00,0xB6,0xD0,0x68,0x3E,0x80,0x2F,0x0C,0xA9,0xFE,0x64,0x53,0x69,0x7A
+      ]);
+
+      function md5(data) {
+        const k = new Int32Array([
+          -680876936,-389564586,606105819,-1044525330,-176418897,1200080426,-1473231341,-45705983,
+          1770035416,-1958414417,-42063,-1990404162,1804603682,-40341101,-1502002290,1236535329,
+          -165796510,-1069501632,643717713,-373897302,-701558691,38016083,-660478335,-405537848,
+          568446438,-1019803690,-187363961,1163531501,-1444681467,-51403784,1735328473,-1926607734,
+          -378558,-2022574463,1839030562,-35309556,-1530992060,1272893353,-155497632,-1094730640,
+          681279174,-358537222,-722521979,76029189,-640364487,-421815835,530742520,-995338651,
+          -198630844,1126891415,-1416354905,-57434055,1700485571,-1894986606,-1051523,-2054922799,
+          1873313359,-30611744,-1560198380,1309151649,-145523070,-1120210379,718787259,-343485551
+        ]);
+        const s = [7,12,17,22,7,12,17,22,7,12,17,22,7,12,17,22,5,9,14,20,5,9,14,20,5,9,14,20,5,9,14,20,
+                   4,11,16,23,4,11,16,23,4,11,16,23,4,11,16,23,6,10,15,21,6,10,15,21,6,10,15,21,6,10,15,21];
+        const len = data.length;
+        const bitLen = len * 8;
+        const padLen = (((len + 8) >> 6) + 1) * 64;
+        const buf = new Uint8Array(padLen);
+        buf.set(data);
+        buf[len] = 0x80;
+        const dv = new DataView(buf.buffer);
+        dv.setUint32(padLen - 8, bitLen >>> 0, true);
+        dv.setUint32(padLen - 4, Math.floor(bitLen / 0x100000000), true);
+        let a0 = 0x67452301, b0 = 0xefcdab89, c0 = 0x98badcfe, d0 = 0x10325476;
+        for (let i = 0; i < padLen; i += 64) {
+          let A = a0, B = b0, C = c0, D = d0;
+          for (let j = 0; j < 64; j++) {
+            let F, g;
+            if (j < 16) { F = (B & C) | (~B & D); g = j; }
+            else if (j < 32) { F = (D & B) | (~D & C); g = (5 * j + 1) % 16; }
+            else if (j < 48) { F = B ^ C ^ D; g = (3 * j + 5) % 16; }
+            else { F = C ^ (B | ~D); g = (7 * j) % 16; }
+            const tmp = D;
+            D = C;
+            C = B;
+            const x = (A + F + k[j] + dv.getInt32(i + g * 4, true)) | 0;
+            B = (B + ((x << s[j]) | (x >>> (32 - s[j])))) | 0;
+            A = tmp;
+          }
+          a0 = (a0 + A) | 0; b0 = (b0 + B) | 0; c0 = (c0 + C) | 0; d0 = (d0 + D) | 0;
+        }
+        const out = new Uint8Array(16);
+        const odv = new DataView(out.buffer);
+        odv.setInt32(0, a0, true); odv.setInt32(4, b0, true);
+        odv.setInt32(8, c0, true); odv.setInt32(12, d0, true);
+        return out;
+      }
+
+      function rc4(key, data) {
+        const S = new Uint8Array(256);
+        for (let i = 0; i < 256; i++) S[i] = i;
+        let j = 0;
+        for (let i = 0; i < 256; i++) {
+          j = (j + S[i] + key[i % key.length]) & 255;
+          const t = S[i]; S[i] = S[j]; S[j] = t;
+        }
+        const out = new Uint8Array(data.length);
+        let i = 0; j = 0;
+        for (let k = 0; k < data.length; k++) {
+          i = (i + 1) & 255;
+          j = (j + S[i]) & 255;
+          const t = S[i]; S[i] = S[j]; S[j] = t;
+          out[k] = data[k] ^ S[(S[i] + S[j]) & 255];
+        }
+        return out;
+      }
+
+      function padPwd(pwd) {
+        const b = new TextEncoder().encode(pwd);
+        const res = new Uint8Array(32);
+        const n = Math.min(b.length, 32);
+        res.set(b.subarray(0, n));
+        res.set(PADDING.subarray(0, 32 - n), n);
+        return res;
+      }
+
+      function toHex(bytes) {
+        return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('');
+      }
+
+      function concat(...arrays) {
+        const total = arrays.reduce((a, b) => a + b.length, 0);
+        const out = new Uint8Array(total);
+        let offset = 0;
+        for (const arr of arrays) { out.set(arr, offset); offset += arr.length; }
+        return out;
+      }
+
+      function encrypt(pdfBytes, userPassword, ownerPassword) {
+        const P = -3904;
+        const fileId = crypto.getRandomValues(new Uint8Array(16));
+
+        let ownerHash = md5(padPwd(ownerPassword));
+        for (let i = 0; i < 50; i++) ownerHash = md5(ownerHash);
+        let O = rc4(ownerHash.subarray(0, 16), padPwd(userPassword));
+        for (let i = 1; i <= 19; i++) {
+          const k = ownerHash.subarray(0, 16).map(b => b ^ i);
+          O = rc4(k, O);
+        }
+
+        const pBytes = new Uint8Array(4);
+        new DataView(pBytes.buffer).setInt32(0, P, true);
+        let keyHash = md5(concat(padPwd(userPassword), O, pBytes, fileId));
+        for (let i = 0; i < 50; i++) keyHash = md5(keyHash.subarray(0, 16));
+        const encKey = keyHash.subarray(0, 16);
+
+        let U = rc4(encKey, md5(concat(PADDING, fileId)));
+        for (let i = 1; i <= 19; i++) {
+          const k = encKey.map(b => b ^ i);
+          U = rc4(k, U);
+        }
+        const UFull = concat(U, new Uint8Array(16));
+
+        const latin = new TextDecoder('latin1');
+        const text = latin.decode(pdfBytes);
+        const objRegex = /(\d+)\s+(\d+)\s+obj\b/g;
+        const matches = [...text.matchAll(objRegex)];
+
+        if (matches.length === 0) throw new Error('Invalid PDF structure returned from server.');
+
+        let maxObjNum = 0;
+        matches.forEach(m => { maxObjNum = Math.max(maxObjNum, parseInt(m[1], 10)); });
+        const encObjNum = maxObjNum + 1;
+
+        const chunks = [];
+        const xrefOffsets = new Map();
+        let currentPos = 0;
+
+        function pushBytes(b) {
+          chunks.push(b);
+          currentPos += b.length;
+        }
+        function pushStr(s) {
+          pushBytes(new TextEncoder().encode(s));
+        }
+
+        const firstObjStart = matches[0].index;
+        pushBytes(pdfBytes.subarray(0, firstObjStart));
+
+        for (let idx = 0; idx < matches.length; idx++) {
+          const objNum = parseInt(matches[idx][1], 10);
+          const genNum = parseInt(matches[idx][2], 10);
+          const start = matches[idx].index;
+          const endIdx = text.indexOf('endobj', start);
+          if (endIdx === -1) continue;
+          const objEnd = endIdx + 6;
+          const objRaw = pdfBytes.subarray(start, objEnd);
+          const objStr = latin.decode(objRaw);
+
+          xrefOffsets.set(objNum, currentPos);
+
+          const suffix = new Uint8Array([objNum & 0xff, (objNum >> 8) & 0xff, (objNum >> 16) & 0xff, genNum & 0xff, (genNum >> 8) & 0xff]);
+          const objKey = md5(concat(encKey, suffix)).subarray(0, 16);
+
+          const streamPos = objStr.indexOf('stream');
+          if (streamPos !== -1) {
+            let dataStart = streamPos + 6;
+            if (objRaw[dataStart] === 0x0d && objRaw[dataStart + 1] === 0x0a) dataStart += 2;
+            else if (objRaw[dataStart] === 0x0a) dataStart += 1;
+
+            const endStreamPos = objStr.lastIndexOf('endstream');
+            let dataEnd = endStreamPos;
+            if (objRaw[dataEnd - 1] === 0x0a) dataEnd--;
+            if (objRaw[dataEnd - 1] === 0x0d) dataEnd--;
+
+            const encryptedStream = rc4(objKey, objRaw.subarray(dataStart, dataEnd));
+            pushBytes(objRaw.subarray(0, dataStart));
+            pushBytes(encryptedStream);
+            pushBytes(objRaw.subarray(dataEnd));
+            pushStr('\n');
+          } else {
+            const outObj = [];
+            let i = 0;
+            while (i < objRaw.length) {
+              if (objRaw[i] === 0x3c && objRaw[i + 1] === 0x3c) { outObj.push(0x3c, 0x3c); i += 2; continue; }
+              if (objRaw[i] === 0x3e && objRaw[i + 1] === 0x3e) { outObj.push(0x3e, 0x3e); i += 2; continue; }
+              if (objRaw[i] === 0x28) {
+                let depth = 1;
+                let j = i + 1;
+                const rawChars = [];
+                while (j < objRaw.length && depth > 0) {
+                  if (objRaw[j] === 0x5c) {
+                    const nxt = objRaw[j + 1];
+                    if (nxt === 0x6e) rawChars.push(0x0a);
+                    else if (nxt === 0x72) rawChars.push(0x0d);
+                    else if (nxt === 0x74) rawChars.push(0x09);
+                    else rawChars.push(nxt);
+                    j += 2;
+                    continue;
+                  }
+                  if (objRaw[j] === 0x28) depth++;
+                  if (objRaw[j] === 0x29) { depth--; if (depth === 0) break; }
+                  rawChars.push(objRaw[j]);
+                  j++;
+                }
+                const encBytes = rc4(objKey, new Uint8Array(rawChars));
+                const hexWrapped = `<${toHex(encBytes)}>`;
+                for (let c = 0; c < hexWrapped.length; c++) outObj.push(hexWrapped.charCodeAt(c));
+                i = j + 1;
+                continue;
+              }
+              if (objRaw[i] === 0x3c && objRaw[i + 1] !== 0x3c) {
+                let j = i + 1;
+                let hexStr = '';
+                while (j < objRaw.length && objRaw[j] !== 0x3e) {
+                  hexStr += String.fromCharCode(objRaw[j]);
+                  j++;
+                }
+                const cleanHex = hexStr.replace(/\s+/g, '');
+                const paddedHex = cleanHex.length % 2 ? cleanHex + '0' : cleanHex;
+                const rawBytes = new Uint8Array(paddedHex.length / 2);
+                for (let b = 0; b < rawBytes.length; b++) rawBytes[b] = parseInt(paddedHex.substr(b * 2, 2), 16);
+                const encBytes = rc4(objKey, rawBytes);
+                const hexWrapped = `<${toHex(encBytes)}>`;
+                for (let c = 0; c < hexWrapped.length; c++) outObj.push(hexWrapped.charCodeAt(c));
+                i = j + 1;
+                continue;
+              }
+              outObj.push(objRaw[i]);
+              i++;
+            }
+            pushBytes(new Uint8Array(outObj));
+            pushStr('\n');
+          }
+        }
+
+        xrefOffsets.set(encObjNum, currentPos);
+        pushStr(`${encObjNum} 0 obj\n<< /Filter /Standard /V 2 /R 3 /Length 128 /P ${P} /O <${toHex(O)}> /U <${toHex(UFull)}> >>\nendobj\n`);
+
+        const rootMatch = text.match(/\/Root\s+(\d+\s+\d+\s+R)/);
+        if (!rootMatch) throw new Error('Could not locate PDF Root catalog.');
+
+        const xrefStart = currentPos;
+        const totalObjs = encObjNum + 1;
+        pushStr(`xref\n0 ${totalObjs}\n0000000000 65535 f \n`);
+        for (let n = 1; n < totalObjs; n++) {
+          const off = xrefOffsets.get(n);
+          if (off !== undefined) {
+            pushStr(`${String(off).padStart(10, '0')} 00000 n \n`);
+          } else {
+            pushStr(`0000000000 65535 f \n`);
+          }
+        }
+
+        const idHex = toHex(fileId);
+        pushStr(`trailer\n<< /Size ${totalObjs} /Root ${rootMatch[1]} /Encrypt ${encObjNum} 0 R /ID [<${idHex}><${idHex}>] >>\nstartxref\n${xrefStart}\n%%EOF`);
+
+        return concat(...chunks);
+      }
+
+      return { encrypt };
+    })();
+
+    // =========================================================================
+    // FORM SUBMISSION & BACKEND COMMUNICATION
+    // =========================================================================
+    async function callBackend(payload) {
+      const response = await fetch(WEB_APP_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      const rawText = await response.text();
+      try {
+        return JSON.parse(rawText);
+      } catch (e) {
+        throw new Error('Apps Script returned non-JSON response. Make sure Web App access is set to "Anyone".');
+      }
+    }
+
+    document.getElementById('certForm').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const mykad = document.getElementById('mykadInput').value;
+      const btn = document.getElementById('submitBtn');
+      const loader = document.getElementById('loader');
+      const statusDiv = document.getElementById('status');
+      const downloadLink = document.getElementById('downloadLink');
+
+      btn.disabled = true;
+      btn.innerText = 'Step 1/3: Verifying MyKad...';
+      loader.style.display = 'block';
+      statusDiv.style.display = 'none';
+      downloadLink.style.display = 'none';
+
+      try {
+        const genResponse = await callBackend({
+          action: 'generate',
+          mykad: mykad
+        });
+
+        if (!genResponse.success) {
+          resetUI();
+          showStatus(genResponse.message, false);
+          return;
+        }
+
+        btn.innerText = 'Step 2/3: Locking PDF with MyKad...';
+
+        const rawPdfBytes = base64ToUint8Array(genResponse.rawPdfBase64);
+        const encryptedPdfBytes = PDFEncryptor.encrypt(
+          rawPdfBytes,
+          genResponse.userData.password,
+          genResponse.userData.password + '_ADMIN'
+        );
+        const encryptedBase64 = uint8ArrayToBase64(encryptedPdfBytes);
+
+        const pdfBlob = new Blob([encryptedPdfBytes], { type: 'application/pdf' });
+        downloadLink.href = URL.createObjectURL(pdfBlob);
+        downloadLink.download = `${genResponse.userData.name}_${genResponse.userData.role}_Certificate.pdf`;
+
+        btn.innerText = 'Step 3/3: Saving to Drive & Emailing...';
+
+        const saveResponse = await callBackend({
+          action: 'saveAndEmail',
+          encryptedBase64: encryptedBase64,
+          userData: genResponse.userData
+        });
+
+        resetUI();
+        showStatus(saveResponse.message, saveResponse.success);
+
+        if (saveResponse.success) {
+          downloadLink.style.display = 'block';
+          document.getElementById('certForm').reset();
+        }
+
+      } catch (err) {
+        resetUI();
+        showStatus('Error: ' + err.message, false);
+      }
+    });
+  </script>
+
+</body>
+</html>
