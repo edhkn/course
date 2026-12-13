@@ -612,13 +612,22 @@
                 <div class="section-body">
                     <div class="section-head">
                         <h2>Maklumat Kursus</h2>
-                        <p>Sila masukkan nama kursus dalam HURUF BESAR dan pilih sesi kehadiran anda.</p>
+                        <p>Sila masukkan nama kursus dalam HURUF BESAR dan pilih peranan serta sesi kehadiran anda.</p>
                     </div>
                     
                     <div class="field">
                         <label for="kursus">Nama Kursus</label>
                         <input type="text" id="kursus" name="Nama Kursus" class="caps-input" required placeholder="CONTOH: TLSM-BASIC, BLS ATAU CME" autocomplete="off">
                         <span class="field-error" id="err-kursus"></span>
+                    </div>
+
+                    <div class="field">
+                        <span class="question">Peranan (Role)</span>
+                        <div class="choice-list">
+                            <label><input type="radio" name="Peranan" value="PARTICIPANT" required> PARTICIPANT</label>
+                            <label><input type="radio" name="Peranan" value="FACILITATOR"> FACILITATOR</label>
+                        </div>
+                        <span class="field-error" id="err-peranan"></span>
                     </div>
 
                     <div class="field">
@@ -787,6 +796,9 @@ telefonInput.addEventListener('input', () => {
 
 emelInput.addEventListener('input', () => clearFieldError('emel'));
 document.getElementById('jawatan').addEventListener('change', () => clearFieldError('jawatan'));
+document.querySelectorAll('input[name="Peranan"]').forEach(radio => {
+    radio.addEventListener('change', () => clearFieldError('peranan'));
+});
 document.querySelectorAll('input[name="Sesi"]').forEach(radio => {
     radio.addEventListener('change', () => clearFieldError('sesi'));
 });
@@ -833,6 +845,7 @@ function validateForm() {
     let firstInvalidEl = null;
 
     const kursusVal = document.getElementById('kursus').value.trim().toUpperCase();
+    const perananChecked = form.querySelector('input[name="Peranan"]:checked');
     const sesiChecked = form.querySelector('input[name="Sesi"]:checked');
     const namaVal = document.getElementById('nama').value.trim().toUpperCase();
     const nokpVal = nokpInput.value.trim();
@@ -846,6 +859,13 @@ function validateForm() {
         setFieldError('kursus', msg);
         errors.push(msg);
         if (!firstInvalidEl) firstInvalidEl = document.getElementById('kursus');
+    }
+
+    if (!perananChecked) {
+        const msg = 'Sila pilih Peranan (PARTICIPANT atau FACILITATOR).';
+        setFieldError('peranan', msg);
+        errors.push(msg);
+        if (!firstInvalidEl) firstInvalidEl = form.querySelector('input[name="Peranan"]');
     }
 
     if (!sesiChecked) {
@@ -928,6 +948,7 @@ form.addEventListener('submit', async (e) => {
         formType: 'attendance',
         timestamp: new Date().toLocaleString('ms-MY', { timeZone: 'Asia/Kuala_Lumpur' }),
         kursus: (data.get('Nama Kursus') || '').trim().toUpperCase(),
+        peranan: (data.get('Peranan') || '').trim().toUpperCase(),
         sesi: (data.get('Sesi') || '').trim().toUpperCase(),
         nama: (data.get('Nama Penuh') || '').trim().toUpperCase(),
         nokp: (data.get('No KP') || '').trim(),
